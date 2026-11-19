@@ -54,7 +54,6 @@ localStorage.json
 
 # Sensitive files (optional - uncomment if needed)
 # service_communications.txt
-# tt_game_state.txt
 
 # Other temporary files
 *.tmp
