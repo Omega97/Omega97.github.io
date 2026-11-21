@@ -516,7 +516,7 @@
             </div>
 
             <a class="section-anchor" id="current-internship"></a>
-            <div class="project">
+            <div class="project" data-link="https://github.com/Omega97/TinyML_Internship">
                 <div class="project-content">
                     <img src="images/ictp_tinyml.png" alt="ICTP TinyML internship" class="project-image">
                     <div class="project-text">
@@ -651,7 +651,7 @@
             </div>
 
             <!-- Royal Game of Ur -->
-            <div class="project">
+            <div class="project" data-link="https://github.com/Omega97/RoyalGameOfUr">
                 <div class="project-content">
                     <img src="images/royal_game_ur.png" alt="Royal Game of Ur AI" class="project-image">
                     <div class="project-text">
@@ -766,7 +766,7 @@
             </div>
 
             <!-- Wordle Bot -->
-            <div class="project">
+            <div class="project" data-link="https://github.com/Omega97/Wordle">
                 <div class="project-content">
                     <img src="images/wordle.png" alt="Wordle Solver" class="project-image">
                     <div class="project-text">
@@ -880,7 +880,7 @@
             </div>
 
             <!-- Ramanujan Machine -->
-            <div class="project">
+            <div class="project" data-link="https://github.com/Omega97/Ramanujan_Machine">
                 <div class="project-content">
                     <img src="images/ramanujan_machine.png" alt="Ramanujan Machine" class="project-image">
                     <div class="project-text">
@@ -931,6 +931,10 @@
                             individual bits of an image. The scheme that I implemented overwrites
                             the least influential bits in the image, but only in high-entropy
                             locations, to blend the changes with background noise.
+                            <br>
+                            In November 2026, I also wrote a script for doing steganography,
+                            available at
+                            <a href="https://github.com/Omega97/scripts/blob/main/Programs/steg.py">Omega97/scripts/steg.py</a>.
                         </p>
                     </div>
                 </div>
@@ -994,8 +998,65 @@
         <!-- Other Projects -->
         <section>
             <h2 class="section-title">Other Projects</h2>
-			
-			<!-- Shimanami -->
+
+            <!-- Token Tactics -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/token_tactics.jpg" alt="Token Tactics" class="project-image">
+                    <div class="project-text">
+                        <h3>Token Tactics (Nov 2026)</h3>
+                        <p>
+                            A turn-based, token-driven multiplayer board game where players command tokens on a grid,
+                            spending action points to outmaneuver and eliminate opponents.
+                            <br><a href="https://github.com/Omega97/TokenTactics">View on GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TagStore Gallery App -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/tagstore.png" alt="TagStore Gallery App" class="project-image">
+                    <div class="project-text">
+                        <h3>TagStore Gallery App (Nov 2026)</h3>
+                        <p>
+                            A gallery app for organizing media by tags, making it easy to store, search, and browse collections.
+                            <br><a href="https://github.com/Omega97/TagStore">View on GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learn Japanese App -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/learn_japanese.png" alt="Learn Japanese App" class="project-image">
+                    <div class="project-text">
+                        <h3>Learn Japanese App (Oct 2026)</h3>
+                        <p>
+                            A personal study app for practicing Japanese vocabulary, kanji, and language skills through interactive exercises.
+                            <br><a href="https://github.com/Omega97/scripts/tree/main/learn_japanese">View on GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learn Poker App -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/learn_poker.jpg" alt="Learn Poker App" class="project-image">
+                    <div class="project-text">
+                        <h3>Learn Poker App (Oct 2026)</h3>
+                        <p>
+                            A learning tool for studying poker strategy, hand analysis, and odds to sharpen decision-making.
+                            <br><a href="https://github.com/Omega97/scripts/tree/main/learn_poker">View on GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shimanami -->
             <div class="project">
                 <div class="project-content">
                     <img src="images/shimanami.png" alt="Shimanami RPG" class="project-image">
@@ -1225,6 +1286,19 @@
                     el.querySelector('.stars').textContent = `★ ${data.stargazers_count}`;
                 })
                 .catch(() => el.style.display = 'none');
+        });
+
+        // Clickable project cards
+        document.querySelectorAll('.project').forEach(box => {
+            const anchors = Array.from(box.querySelectorAll('.project-text a[href]'));
+            const main = anchors.find(a => !a.closest('em'));
+            const link = box.dataset.link || (main && main.href) || null;
+            if (!link) return;
+            box.style.cursor = 'pointer';
+            box.addEventListener('click', (e) => {
+                if (e.target.closest('a')) return;
+                window.location.href = link;
+            });
         });
     </script>
 
