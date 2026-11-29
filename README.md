@@ -40,7 +40,7 @@ Python, Pandas, NumPy, Matplotlib, GitHub, PyCharm, LaTeX, Krita, Windows, Excel
 - [x] Master's Degree in Data Science and Artificial Intelligence — Università degli Studi di Trieste (2023-2026)
 
 ## Referees
-- [x] Dr. Elena Orlando — INAF internship supervisor and thesis supervisor
+- [x] Dott.ssa Elena Orlando — INAF internship supervisor and thesis supervisor
 - [x] Peter Černic — Principal, ISIS Gregorčič, Gorizia
-- [x] Marco Zennaro — internship supervisor
-- [x] Alessio Ansuini — thesis supervisor
+- [x] Dr. Marco Zennaro — internship supervisor
+- [x] Dr. Alessio Ansuini — thesis supervisor

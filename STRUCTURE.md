@@ -3,7 +3,7 @@
 
 # Omar Cusma Fait
 
-Data Science and Artificial Intelligence Student at the University of Trieste
+Data Scientist | MSc in Data Science and Artificial Intelligence | BSc in Physics
 
 - Email: omar.cusma.fait@gmail.com
 - Phone: +39 393 180 8618
@@ -76,15 +76,15 @@ Istituto di Istruzione Superiore Gabriele D'Annunzio
 
 ## Referees
 
-### Dr. Elena Orlando
+### Dott.ssa Elena Orlando
 
 INAF — orland.ele@gmail.com
 
-### Marco Zennaro
+### Dr. Marco Zennaro
 
 Internship supervisor — Available upon request
 
-### Alessio Ansuini
+### Dr. Alessio Ansuini
 
 Thesis supervisor — Available upon request
 
