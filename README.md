@@ -4,6 +4,8 @@
 > The `STRUCTURE.md` contains the blueprint of the LaTeX CV. Is should be always up-to-date.
 > The items that are to be edited into the CV are marked with `- [ ]`. The entries already registered in the CV are marked with `- [x]`. The LaTeX files are in `CV/`, and the images are in `images/`. A PDF version of the CV is to be produced in the project root.
 
+[CV on GitHub](https://github.com/Omega97/Omega97.github.io/blob/main/CV/main.pdf)
+
 ---
 
 ## Work Experience

@@ -328,9 +328,42 @@
         }
 
     </style>
+
+    <link rel="stylesheet" href="lang.css">
+
+    <script>
+        // Auto-detect browser language and honor saved preference
+        (function () {
+            var current = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+            current = current.indexOf('it') === 0 ? 'it' : 'en';
+            var saved = localStorage.getItem('lang');
+            if (saved && saved !== current) {
+                window.location.href = saved === 'it' ? 'index-it.html' : 'index.html';
+                return;
+            }
+            if (!saved && current === 'en' && (navigator.language || '').toLowerCase().indexOf('it') === 0) {
+                window.location.href = 'index-it.html';
+            }
+        })();
+    </script>
 </head>
 <body>
 
+    <!-- Top-right controls: theme toggle + language switcher -->
+    <div class="top-controls">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme"></button>
+        <span class="control-divider"></span>
+        <div class="lang-switcher" id="lang-switcher">
+            <button class="lang-current" id="lang-current" aria-label="Change language">
+                <span class="lang-flag" id="lang-flag"></span>
+                <i class="fas fa-chevron-down lang-caret"></i>
+            </button>
+            <ul class="lang-dropdown" id="lang-dropdown">
+                <li><button class="lang-option" data-lang="en"><span class="lang-flag">🇬🇧</span> English</button></li>
+                <li><button class="lang-option" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</button></li>
+            </ul>
+        </div>
+    </div>
 
     <!-- Hero Section -->
     <header class="hero">
@@ -1114,7 +1147,7 @@
                             In my free time, I enjoy designing and developing new card games and board games.
                             This collection showcases various game mechanics, rule systems, and prototypes
                             that I create as a creative outlet combining strategic thinking with game theory.
-                            <br><a href="https://github.com/Omega97/Omar_vault/tree/main/Games">Explore my games collection!</a>
+                            <br><a href="https://github.com/Omega97/PUBLIC/tree/main/Games">Explore my games collection!</a>
                         </p>
                     </div>
                 </div>
@@ -1224,6 +1257,7 @@
     </button>
 
     <!-- Scripts -->
+    <script src="lang.js"></script>
     <script>
         // Service communications
         fetch('service_communications.txt')

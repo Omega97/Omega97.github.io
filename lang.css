@@ -1,0 +1,104 @@
+/* ===== TOP-RIGHT CONTROLS (theme + language) ===== */
+.top-controls {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(46, 52, 64, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 0.35rem 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.control-divider {
+    width: 1px;
+    height: 1.4rem;
+    background: #4C566A;
+    margin: 0 0.1rem;
+}
+
+/* ===== LANGUAGE SWITCHER ===== */
+.lang-switcher {
+    position: relative;
+    display: inline-block;
+}
+.lang-current {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: #ECEFF4;
+    font-size: 1.05rem;
+    line-height: 1;
+    padding: 0.35rem 0.4rem;
+    border-radius: 50px;
+    transition: background 0.2s;
+}
+.lang-current:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+.lang-caret {
+    font-size: 0.65rem;
+    transition: transform 0.2s;
+}
+.lang-switcher.open .lang-caret {
+    transform: rotate(180deg);
+}
+.lang-dropdown {
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    right: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    background: var(--container);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    min-width: 10.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.lang-switcher.open .lang-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.lang-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 0.95rem;
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+}
+.lang-option:hover {
+    background: var(--card-bg);
+    color: var(--accent);
+}
+.lang-flag {
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+/* Keep the navbar menu clear of the floating pill on mid-width screens */
+@media (max-width: 1100px) and (min-width: 600px) {
+    .nav-menu {
+        margin-right: 8.5rem;
+    }
+}

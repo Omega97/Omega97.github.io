@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omar Cusma Fait - Portfolio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+          integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --bg: #f4f4f4;
+            --container: #fff;
+            --text: #333;
+            --header-bg: #2E3440;
+            --accent: #88C0D0;
+            --accent-hover: #A3BE8C;
+            --border: #D8DEE9;
+            --card-bg: #F8F8F8;
+            --shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        [data-theme="dark"] {
+            --bg: #2E3440;
+            --container: #3B4252;
+            --text: #ECEFF4;
+            --header-bg: #2E3440;
+            --accent: #A3BE8C;
+            --accent-hover: #88C0D0;
+            --border: #4C566A;
+            --card-bg: #434C5E;
+            --shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        ul {
+            list-style-type: square;
+            padding-left: 1.2rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: var(--container);
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--header-bg) 0%, #3B4252 100%);
+            color: #ECEFF4;
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(136, 192, 208, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .animate-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.3s;
+        }
+        .animate-tagline {
+            font-size: 1.1rem;
+            margin: 0.3rem 0 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.6s;
+        }
+        .hero-cta {
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.9s;
+        }
+        .btn-primary {
+            display: inline-block;
+            padding: 0.7rem 1.6rem;
+            font-size: 0.95rem;
+            background: var(--accent);
+            color: #2E3440;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+        }
+        .scroll-hint {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--accent);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(46, 52, 64, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        .navbar.visible { transform: translateY(0); }
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        .nav-logo {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.4rem;
+        }
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.1rem;
+            list-style: none;
+            justify-content: flex-end;
+        }
+        .nav-menu a {
+            color: #ECEFF4;
+            font-weight: 500;
+            position: relative;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-menu a:hover::after { width: 100%; }
+
+        /* Theme Toggle */
+        .theme-btn {
+            background: none;
+            border: none;
+            color: #ECEFF4;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.2s;
+        }
+        .theme-btn:hover { transform: scale(1.1); }
+
+        /* ===== CONTACT BANNER ===== */
+        .contact-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1rem;
+            background-color: #ECEFF4;
+            color: #2E3440;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        [data-theme="dark"] .contact-item {
+            background-color: #4C566A;
+            color: #ECEFF4;
+        }
+        .contact-item:hover:not(span) {
+            background-color: var(--accent);
+            color: #2E3440;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section-title {
+            color: var(--header-bg);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            margin: 2rem 0 1.5rem;
+            font-size: 1.8rem;
+        }
+        [data-theme="dark"] .section-title { color: var(--accent); }
+
+        /* ===== PROJECTS ===== */
+        .project {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        .project:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: var(--accent);
+        }
+        .project-content {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+        .project-image {
+            width: 120px;
+            height: auto;
+            border-radius: 6px;
+            object-fit: cover;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+            transition: transform 0.4s ease;
+        }
+        .project:hover .project-image {
+            transform: scale(1.08);
+        }
+        .project-text h3 {
+            color: var(--accent);
+            margin-top: 0;
+        }
+        .github-stats {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        [data-theme="dark"] .github-stats { color: #D8DEE9; }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: #2E3440;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero { padding: 5rem 1rem 3rem; }
+            .animate-name { font-size: 2.8rem; }
+            .nav-menu { gap: 1rem; font-size: 0.9rem; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1.5rem; }
+            .project-content { flex-direction: column; }
+            .project-image { width: 100%; max-width: 300px; }
+            .contact-inline { flex-direction: column; align-items: center; }
+        }
+        .section-anchor {
+            display: block;
+            position: relative;
+            top: -65px;
+            visibility: hidden;
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="lang.css">
+
+    <script>
+        // Auto-detect browser language and honor saved preference
+        (function () {
+            var current = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+            current = current.indexOf('it') === 0 ? 'it' : 'en';
+            var saved = localStorage.getItem('lang');
+            if (saved && saved !== current) {
+                window.location.href = saved === 'it' ? 'index-it.html' : 'index.html';
+                return;
+            }
+            if (!saved && current === 'en' && (navigator.language || '').toLowerCase().indexOf('it') === 0) {
+                window.location.href = 'index-it.html';
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Top-right controls: theme toggle + language switcher -->
+    <div class="top-controls">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme"></button>
+        <span class="control-divider"></span>
+        <div class="lang-switcher" id="lang-switcher">
+            <button class="lang-current" id="lang-current" aria-label="Change language">
+                <span class="lang-flag" id="lang-flag"></span>
+                <i class="fas fa-chevron-down lang-caret"></i>
+            </button>
+            <ul class="lang-dropdown" id="lang-dropdown">
+                <li><button class="lang-option" data-lang="en"><span class="lang-flag">🇬🇧</span> English</button></li>
+                <li><button class="lang-option" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</button></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="animate-name">Omar Cusma Fait</h1>
+            <p class="animate-tagline">Laurea in Fisica | MSc Data Science &amp; AI @ UniTS | Tirocinante @ ICTP (TinyML)</p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn-primary">Vedi i Progetti</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+
+    <!-- Sticky Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">OCF</a>
+            <ul class="nav-menu">
+                <li><a href="#about">Chi Sono</a></li>
+                <li><a href="#education">Istruzione</a></li>
+                <li><a href="#work-experience">Esperienze</a></li>
+                <li><a href="#digital-skills">Competenze Digitali</a></li>
+                <li><a href="#languages">Lingue</a></li>
+                <li><a href="#thesis">Tesi</a></li>
+                <li><a href="#projects">Progetti</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- Service Communications -->
+<!--    <div id="service-communications" style="background:#ECEFF4;color:#2E3440;padding:1rem;font-family:monospace;text-align:center;margin:2rem auto;max-width:900px;border-radius:8px;">-->
+<!--        Loading communications...-->
+<!--    </div>-->
+
+
+    <div class="container">
+
+
+        <!-- Contact Links -->
+        <a class="section-anchor" id="concat"></a>
+        <div class="contact-inline" id="contact">
+            <a href="mailto:omar.cusma.fait@gmail.com" class="contact-item">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+            <a href="https://github.com/Omega97" class="contact-item">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://t.me/OmarFait" class="contact-item">
+                <i class="fab fa-telegram"></i> Telegram
+            </a>
+            <a href="https://instagram.com/cusmafait" class="contact-item">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://www.linkedin.com/in/omar-cusma-fait-27589a307/" class="contact-item">
+            <i class="fab fa-linkedin-in"></i> LinkedIn
+            </a>
+            <span class="contact-item">
+                <i class="fab fa-discord"></i> Discord
+            </span>
+        </div>
+        <hr>
+
+
+        <!-- About -->
+        <a class="section-anchor" id="about"></a>
+        <section>
+            <h2 class="section-title">Chi Sono</h2>
+            <p>
+                Durante la laurea triennale ho sviluppato familiarità con problemi complessi
+                di matematica e fisica, pensiero analitico e capacità di problem-solving che si sono
+                rivelate preziose per affrontare le sfide da una prospettiva logica.
+                Do il meglio di me quando lavoro su progetti che mi appassionano.
+                L'esperienza con gli scacchi mi ha insegnato a restare calmo sotto pressione e a cercare
+                sempre una soluzione migliore per qualsiasi problema. <br>
+                Ho conseguito una laurea magistrale in Data Science e Intelligenza Artificiale
+                presso l'Università di Trieste. <br>
+                Sono appassionato di reinforcement learning, fisica, IA, programmazione
+                e calcolo quantistico.
+            </p>
+        </section>
+        <hr>
+
+
+        <!-- Education -->
+        <a class="section-anchor" id="education"></a>
+        <section>
+            <h2 class="section-title">Istruzione e Formazione</h2>
+            <p>
+                [2026] Laurea magistrale in Data Science e Intelligenza Artificiale presso la
+                <a href="https://dsai.units.it/">Università degli Studi di Trieste (DSAI)</a>.
+                Tesi: <em>Unsupervised State Bucketing for Mixture of Experts in Resource-Constrained Chess Engines</em>
+                (relatore: <a href="https://www.areasciencepark.it/en/about-us/alessio-ansuini/">Dr. Alessio Ansuini</a>) <br/>
+                [2026] Tirocinio presso l'<a href="https://www.ictp.it/">ICTP</a> (Miramare) — TinyML, IA scacchistica su microcontrollori, pruning e quantizzazione di reti neurali
+                (supervisore: <a href="https://www.ictp.it/member/marco-zennaro">Dr. Marco Zennaro</a>) <br/>
+                [2023] Laurea triennale in Fisica presso la
+                <a href="https://df.units.it/">Università degli Studi di Trieste</a> <br/>
+                [2023] Tirocinio in analisi dati astrofisici presso l'INAF (supervisore: Dott.ssa Elena Orlando) <br/>
+                [2015] Diploma di scuola superiore presso l'"Istituto di Istruzione Superiore Gabriele D'Annunzio" <br/>
+            </p>
+        </section>
+        <hr>
+
+
+        <!-- Work Experience -->
+        <a class="section-anchor" id="work-experience"></a>
+        <section>
+            <h2 class="section-title">Esperienze Lavorative</h2>
+            <ul>
+                <li>
+                    <b>Insegnante di supporto di Matematica</b> — <a href="https://www.solskicenter.net/it/">ISIS Gregorčič</a>, Gorizia
+                    (marzo–giugno 2025)<br>
+                    Ho insegnato matematica a livello di scuola superiore, preparando e tenendo lezioni,
+                    supportando gli studenti nella costruzione di solide basi di problem-solving e valutando
+                    i progressi durante l'anno scolastico.
+                </li>
+            </ul>
+        </section>
+        <hr>
+
+
+        <!-- Digital Skills -->
+        <a class="section-anchor" id="digital-skills"></a>
+        <section>
+            <h2 class="section-title">Competenze Digitali</h2>
+            <ul>
+                <li><b>Python</b> (approfondito: laurea triennale + progetti personali)</li>
+                <li>Librerie Python: <b>NumPy, Matplotlib, PyTorch, Scikit-Learn, Pandas</b></li>
+                <li>Grok Build - ambiente di lavoro ottimizzato per la massima sinergia con l'IA</li>
+                <li>Obsidian, Overleaf</li>
+                <li>R (magistrale in Data Science e IA)</li>
+                <li>Fortran (laurea triennale in Fisica)</li>
+                <li>Pascal (scuola superiore)</li>
+                <li>Krita (editing di immagini, autodidatta)</li>
+                <li>Windows, Excel, Word, PowerPoint, Ubuntu</li>
+            </ul>
+        </section>
+        <hr>
+
+
+        <!-- Languages -->
+        <a class="section-anchor" id="languages"></a>
+        <section>
+            <h2 class="section-title">Competenze Linguistiche</h2>
+            <ul>
+                <li>🇮🇹 <b>Italiano</b> (Madrelingua)</li>
+                <li>🇸🇮 <b>Sloveno</b> (Madrelingua)</li>
+                <li>🇬🇧 <b>Inglese</b> (Avanzato, B2)</li>
+                <li>🇯🇵 <b>Giapponese</b> (Elementare)</li>
+            </ul>
+        </section>
+        <hr>
+
+
+        <!-- THESIS & INTERNSHIP -->
+        <a class="section-anchor" id="thesis"></a>
+        <section class="content-section">
+            <h2 class="section-title">Tesi e Tirocini</h2>
+
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/chess_black.png" alt="Scacchiera per la tesi magistrale" class="project-image">
+                    <div class="project-text">
+                        <h3>Unsupervised State Bucketing for Mixture of Experts in Resource-Constrained Chess Engines (2026)</h3>
+                        <p>
+                            <strong>Tesi Magistrale</strong> — <a href="https://dsai.units.it/">Università degli Studi di Trieste, DSAI</a><br>
+                            <em>Relatore: <a href="https://www.areasciencepark.it/en/about-us/alessio-ansuini/">Dr. Alessio Ansuini</a>.</em>
+                        </p>
+                        <h4 style="margin:1rem 0 .5rem;color:var(--accent);">La tesi</h4>
+                        <p style="font-size:.95rem;line-height:1.7;">
+                            La tesi studia l'<b>unsupervised state bucketing</b> per modelli
+                            <b>mixture-of-experts</b> in <b>motori scacchistici con risorse limitate</b>.
+                            È affiancata dal tirocinio presso l'ICTP supervisionato dal Dr. Marco Zennaro, dove la stessa
+                            linea di lavoro ha prodotto un'architettura Mixture-of-Experts data-driven per motori NNUE,
+                            con clustering dei campioni guidato dal gradiente e un dispatcher di inferenza leggero.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <a class="section-anchor" id="current-internship"></a>
+            <div class="project" data-link="https://github.com/Omega97/TinyML_Internship">
+                <div class="project-content">
+                    <img src="images/ictp_tinyml.png" alt="Tirocinio ICTP TinyML" class="project-image">
+                    <div class="project-text">
+                        <h3>Tirocinio Magistrale — TinyML &amp; IA Scacchistica Embedded (2026)</h3>
+                        <p>
+                            <strong><a href="https://www.ictp.it/">ICTP</a></strong> — Miramare, Trieste<br>
+                            <em>Supervisore: <a href="https://www.ictp.it/member/marco-zennaro">Dr. Marco Zennaro (ICTP)</a>.</em>
+                        </p>
+                        <p>
+                            Tirocinio presso l'International Centre for Theoretical Physics (ICTP) a Miramare,
+                            supervisionato dal Dr. Marco Zennaro.
+                            Il lavoro si concentra sul <b>TinyML</b>, costruendo <b>IA scacchistica per microcontrollori</b> e applicando
+                            <b>pruning e quantizzazione delle reti neurali</b> affinché i modelli possano girare su dispositivi edge.
+                            Ho sviluppato un'architettura <b>Mixture-of-Experts</b> data-driven per motori scacchistici
+                            NNUE con risorse limitate, usando clustering dei campioni guidato dal gradiente e un dispatcher di inferenza leggero.
+                            <br><a href="https://github.com/Omega97/TinyML_Internship">Repository GitHub</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-content">
+                    <!-- Immagine di copertina – metti uno screenshot del frontespizio in images/thesis_cover.png -->
+                    <img src="images/thesis_cover.png" alt="Copertina della tesi" class="project-image">
+
+                    <div class="project-text">
+                        <h3>
+                            <a href="https://github.com/Omega97/skymap_correlation/blob/main/A%20Comparative%20Analysis%20of%20Neural%20Network%20Methods%20for%20Source%20Detection%20and%20Classification%20in%20Astrophysics.pdf">
+                                A Comparative Analysis of Neural Network Methods for Source Detection
+                                and Classification in Astrophysics (2023)
+                            </a>
+                        </h3>
+
+                        <p>
+                            <strong>Tesi Triennale</strong> — Università degli Studi di Trieste<br>
+                            <em>Relatrice: <a href="https://arts.units.it/cris/rp/rp76079">Dott.ssa Elena Orlando (INAF)</a>.</em>
+                        </p>
+
+                        <!-- ==== Abstract riassunto ==== -->
+                        <h4 style="margin:1rem 0 .5rem;color:var(--accent);">Sintesi dell'abstract</h4>
+                        <p style="font-size:.95rem;line-height:1.7;">
+                            Gli strumenti di machine learning sono essenziali per gestire il volume sempre crescente
+                            di dati astrofisici. Questa tesi valuta modelli di object-detection allo stato dell'arte —
+                            R-CNN, Fast R-CNN, Faster R-CNN e Mask R-CNN — per il <b>rilevamento, la classificazione,
+                            la localizzazione e il deblending delle sorgenti</b>.
+                            <b>Confrontandone le prestazioni</b> e i dataset su cui si basano, il lavoro
+                            mette in luce i punti di forza, i limiti e le applicazioni astrofisiche
+                            più adatte di ciascun modello.
+                        </p>
+
+                        <!-- ==== Pulsanti azione ==== -->
+                        <div style="margin-top:1rem;">
+                            <a href="https://github.com/Omega97/skymap_correlation/blob/main/A%20Comparative%20Analysis%20of%20Neural%20Network%20Methods%20for%20Source%20Detection%20and%20Classification%20in%20Astrophysics.pdf"
+                               class="contact-item"
+                               style="display:inline-flex;padding:.5rem 1rem;font-size:.9rem;margin-left:.5rem;">
+                                <i class="fas fa-file-pdf"></i> Leggi PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/skymap_correlation.png" alt="Correlazione Sky-map" class="project-image">
+                    <div class="project-text">
+                        <h3>Tirocinio Triennale — Analisi Dati Astrofisici per Sky-map (2023)</h3>
+                        <p>
+                            <strong>INAF</strong> — Università degli Studi di Trieste<br>
+                            <em>Relatrice: <a href="https://arts.units.it/cris/rp/rp76079">Dott.ssa Elena Orlando (INAF)</a>.</em>
+                        </p>
+                    <!-- ==== Abstract riassunto ==== -->
+                    <h4 style="margin:1rem 0 .5rem;color:var(--accent);">Il progetto</h4>
+                    <p>
+                        Ho creato un
+                        <a href="https://github.com/Omega97/skymap_correlation">repository GitHub</a>
+                        che permette di studiare la <b>mappa di correlazione locale</b> tra due <b>sky-map HEALPix</b>.
+                        Il problema era aperto e ho dovuto ideare una mia soluzione, che è consistita
+                        nel creare una libreria per calcolare la correlazione locale in modo efficiente.<br>
+                    </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr>
+
+
+        <!-- Projects -->
+        <a class="section-anchor" id="projects"></a>
+        <section>
+            <h2 class="section-title">I Miei Progetti</h2>
+
+            <!-- Semantic Retrieval -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/semantic_search.png" alt="Semantic Retrieval" class="project-image">
+                    <div class="project-text">
+                        <h3>Semantic Retrieval (Progetto Accademico, 2024)</h3>
+                        <p>
+                            Con questo
+                            <a href="https://github.com/Omega97/SemanticSearch">sistema</a>,
+                            puoi <b>trovare file</b> in una determinata cartella <b>in base al significato reale</b> delle
+                            tue query, anziché alle parole chiave. Sfrutta gli <b>embedding semantici</b>
+                            generati da potenti LLM.
+                            <br><em>Collaboratore: <a href="https://github.com/andreg24">Andrea Scomina</a>.</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Survey of Image Classifiers -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/image_classifiers.png" alt="Indagine sui classificatori di immagini" class="project-image">
+                    <div class="project-text">
+                        <h3>Survey of Image Classifiers (Progetto Explainable AI, 2024)</h3>
+                        <p>
+                            <b>Analisi di vari classificatori di immagini</b> e della <b>resilienza</b>
+                            di GradCAM alle <b>perturbazioni</b>.
+                            Questo
+                            <a href="https://github.com/luispky/XAI-RAI-UniTS">progetto</a>
+                            indaga la robustezza di popolari modelli di computer vision
+                            addestrati su ImageNet — AlexNet, ResNet50, Vision Transformer (ViT)
+                            e Swin Transformer — contro attacchi avversariali e perturbazioni.
+                            Ispeziona inoltre l'affidabilità delle spiegazioni che questi modelli generano
+                            in tali condizioni.<br>
+                            <em>Collaboratore: <a href="https://github.com/luispky">Luis Palacios Flores</a>.</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Royal Game of Ur -->
+            <div class="project" data-link="https://github.com/Omega97/RoyalGameOfUr">
+                <div class="project-content">
+                    <img src="images/royal_game_ur.png" alt="IA del Gioco Reale di Ur" class="project-image">
+                    <div class="project-text">
+                        <h3>Royal Game of Ur (Corso di Reinforcement Learning, 2024)</h3>
+                        <p>
+                            Ho implementato un'<b>IA sovrumana</b> per l'antico <b>Gioco Reale di Ur</b> (4.000 anni) usando
+                            il <b><a href="https://it.wikipedia.org/wiki/AlphaZero">reinforcement learning in stile AlphaZero</a>
+                            con self-play</b>. L'agente impara esclusivamente giocando contro se stesso,
+                            raggiungendo profondità strategica senza dati umani.
+                            <br>
+                            <a href="https://github.com/Omega97/RoyalGameOfUr">Esplora l'implementazione</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mancala Self-Reinforcement Learning AI -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/mancala.png" alt="IA di Mancala" class="project-image">
+                    <div class="project-text">
+                        <h3>IA di Mancala con Self-Reinforcement Learning (Progetto Personale, 2022)</h3>
+                        <p>
+                            Ho creato un'IA con self-reinforcement learning
+                            <a href="https://github.com/Omega97/mancala">per il gioco di Mancala</a>.
+                            L'agente usa una ricerca esaustiva a 2 livelli e una <b>funzione di valore basata
+                            su rete neurale</b> per scegliere la mossa migliore. La funzione di valore stessa
+                            viene addestrata da zero, sfruttando il self-play.
+                            A ogni generazione,
+                            viene creata una grande quantità di partite e un nuovo modello viene addestrato per
+                            prevedere la ricompensa futura attesa in ogni posizione della scacchiera.
+                            Durante l'addestramento vengono impiegati ricerche più profonde, dataset più grandi
+                            e modelli migliori per arrivare infine a un modello con
+                            prestazioni eccellenti.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- tisext -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/tisext.png" alt="tisext libreria per serie temporali" class="project-image">
+                    <div class="project-text">
+                        <h3>tisext – Estensione Intelligente di Serie Temporali (Progetto Personale, 2025)</h3>
+                        <p>
+                            Una libreria Python che <b>estende serie temporali periodiche</b> imparando
+                            i pattern sottostanti, anche in segnali rumorosi o interrotti. A differenza
+                            della ripetizione ingenua, modella la vera struttura del segnale, supporta
+                            l'elaborazione in batch e include un plotting opzionale per la visualizzazione.
+                            L'ho testata su un dataset reale per <b>prevedere la domanda di un prodotto</b>.
+                            <br>
+                            Installabile con <code>pip install tisext</code> oppure
+                            <a href="https://github.com/Omega97/tisext">visibile su GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Poker AI -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/mini_holdem.png" alt="IA per Mini-Hold'em Poker" class="project-image">
+                    <div class="project-text">
+                        <h3>Mini-Hold'Em (Progetto di Corso, 2025)</h3>
+                        <p>
+                            In
+                            <a href="https://github.com/Omega97/MiniPoker2">questo progetto</a>,
+                            ho compreso e implementato la <b>Counterfactual Regret Minimization (CFR)</b>
+                            per creare un bot forte per MiniPoker, nonostante l'informazione nascosta giochi un ruolo significativo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Semantic Dynamics -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/semantic_dynamics.png" alt="Articolo Semantic Dynamics" class="project-image">
+                    <div class="project-text">
+                        <h3>Semantic Dynamics – Fisica dei Modelli di Linguaggio (2025)</h3>
+                        <p>
+                            In questo articolo combino <b>Natural Language Processing</b> e
+                            <b>embedding semantici</b> per mostrare come una sequenza di token passata attraverso
+                            un embedding semantico possa essere interpretata come una particella che si muove in un paesaggio
+                            di potenziale, permettendo di valutare grandezze termodinamiche come temperatura, energia ed entropia.
+                            <br>
+                            <a href="https://github.com/Omega97/semantic-dynamics/blob/main/Semantic_Dynamics.pdf"
+                               class="contact-item"
+                               style="display:inline-flex;padding:.5rem 1rem;font-size:.9rem;margin-top:.5rem;">
+                                <i class="fas fa-file-pdf"></i> Leggi l'articolo
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telegram Bot -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/telegram_bot.png" alt="Bot Telegram" class="project-image">
+                    <div class="project-text">
+                        <h3>Bot Telegram (Progetto Personale, 2025)</h3>
+                        <p>
+                            Un <b>bot Telegram</b> multifunzione che ho costruito per uso personale, con funzionalità come
+                            l'assegnazione automatica del Secret Santa, promemoria e interazioni personalizzate per il mio gruppo di amici.
+                            <br>
+                            <a href="https://github.com/Omega97/telegram_bot_omar_3">Repository GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wordle Bot -->
+            <div class="project" data-link="https://github.com/Omega97/Wordle">
+                <div class="project-content">
+                    <img src="images/wordle.png" alt="Risolutore di Wordle" class="project-image">
+                    <div class="project-text">
+                        <h3>Risolutore di Wordle tramite Minimizzazione dell'Entropia (Progetto Personale, 2025)</h3>
+                        <p>
+                            Un aiuto strategico per <b>Wordle</b> che sceglie i tentativi per ridurre al massimo l'incertezza.
+                            Costruito sul mio framework di <a href="https://github.com/Omega97/SearchHeuristic">euristiche di ricerca</a>,
+                            valuta le parole candidate minimizzando l'entropia attesa dopo ogni tentativo.
+                            <br>
+                            <a href="https://github.com/Omega97/Wordle">Guarda il risolutore in azione</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wiki-Tok -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/wiki_tok.png" alt="Wiki-Tok" class="project-image">
+                    <div class="project-text">
+                        <h3>Wiki-Tok (Progetto Personale, 2025)</h3>
+                        <p>
+                            Questo <b>progetto di gruppo</b> implementa un
+                            <b><a href="https://github.com/kerlemn/MLOps_exam">sistema di raccomandazione</a>
+                            per le pagine di Wikipedia</b>. L'utente può dare un feedback per ogni pagina, e
+                            poi gli viene proposta la successiva, proprio come
+                            nell'app TikTok.<br>
+                            <em>Collaboratori:
+                            <a href="https://github.com/kerlemn">Andrea Longo </a>,
+                            <a href="https://github.com/Nefasto1">Stefano Tumino </a>,
+                            <a href="https://github.com/aleminutolo">Alessandro Minutolo </a>
+                            .</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Heuristics -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/search_heuristic.png" alt="Euristiche di ricerca" class="project-image">
+                    <div class="project-text">
+                        <h3>Search Heuristics (Studio Indipendente, 2024)</h3>
+                        <p>
+                            Nel ricco e ben studiato campo dell'<b>ottimizzazione</b>, un caso d'uso
+                            generico è trovare la migliore tra un insieme di <b>variabili casuali</b>,
+                            bilanciando ricompensa e costo di esplorazione.
+                            <a href="https://github.com/Omega97/SearchHeuristic">Questo progetto</a>
+                            fornisce una semplice implementazione e un confronto di alcune delle migliori
+                            euristiche, pronte per essere applicate in scenari reali.
+                            Un approccio molto simile è stato implementato per
+                            <a href="https://it.wikipedia.org/wiki/AlphaGo">AlphaGo</a>,
+                            che doveva selezionare la mossa migliore da giocare in base ai risultati della
+                            ricerca ad albero Monte Carlo.
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group Theory -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/group_theory.png" alt="Teoria dei gruppi" class="project-image">
+                    <div class="project-text">
+                        <h3>Teoria dei Gruppi (Studio Indipendente, 2024)</h3>
+                        <p>
+                            In questo progetto ho calcolato i <b>sottogruppi del gruppo S_4</b>.
+                            Classificare i sottogruppi richiede la comprensione dei fondamenti della teoria dei gruppi,
+                            come la struttura dei sottogruppi, gli ordini degli elementi, la normalità,
+                            i controlli di chiusura e gli isomorfismi. Richiede inoltre di riconoscere
+                            le equivalenze strutturali tra sottogruppi apparentemente diversi
+                            e di impiegare strumenti computazionali come SymPy per verificare i risultati.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quantum Logic Gates -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/quantum_logic_gates.png" alt="Porte logiche quantistiche" class="project-image">
+                    <div class="project-text">
+                        <h3>Porte Logiche Quantistiche (Progetto Personale, 2021)</h3>
+                        <p>
+                            In questo progetto ho messo alla prova le mie conoscenze di <b>meccanica quantistica</b> creando un
+                            <a href="https://github.com/Omega97/quantum_logic_gates">modulo</a>
+                            per simulare le <b>porte logiche quantistiche</b>. La libreria consente all'utente di
+                            visualizzare il processo di applicazione degli operatori quantistici ed eseguire semplici algoritmi quantistici.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quantum Ground State Simulation -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/quantum_ground_state.png" alt="Simulazione dello stato fondamentale quantistico" class="project-image">
+                    <div class="project-text">
+                        <h3>Simulazione dello Stato Fondamentale Quantistico (Studio Indipendente, 2021)</h3>
+                        <p>
+                            Usando le mie conoscenze di <b>meccanica quantistica</b>, ho creato un
+                            <a href="https://github.com/Omega97/quantum_ground_state_simulation">repository</a>
+                            che permette di simulare lo <b>stato fondamentale</b> di un sistema quantistico di particelle interagenti.
+                            Dato il potenziale, il programma trova lo stato fondamentale del sistema usando il metodo variazionale.
+                            Il programma distingue tra bosoni e fermioni e può gestire anche potenziali con
+                            una singolarità nell'origine.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ramanujan Machine -->
+            <div class="project" data-link="https://github.com/Omega97/Ramanujan_Machine">
+                <div class="project-content">
+                    <img src="images/ramanujan_machine.png" alt="Macchina di Ramanujan" class="project-image">
+                    <div class="project-text">
+                        <h3>Macchina di Ramanujan (Progetto Indipendente, 2019)</h3>
+                        <p>
+                            La
+                            <a href="https://arxiv.org/abs/1907.00205">Macchina di Ramanujan</a>
+                            è uno strumento basato su <b>frazioni continue</b> e discesa del gradiente. Permette di trovare
+                            interessanti equazioni per importanti costanti matematiche. Ho creato un
+                            <a href="https://github.com/Omega97/Ramanujan_Machine">repository GitHub</a>
+                            che ha implementato con successo questo strumento, ed è stato presentato in un
+                            <a href="https://youtu.be/BXw8vQXxvqc?list=PLOjBt28t6kTvm_7W2lwWzEmXSJLWGaL5V&t=2205">video su YouTube</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peak Detection -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/peak_detection.png" alt="Rilevamento dei picchi" class="project-image">
+                    <div class="project-text">
+                        <h3>Rilevamento dei Picchi (Studio Indipendente, 2021)</h3>
+                        <p>
+                            Ho creato questo semplice
+                            <a href="https://colab.research.google.com/drive/14s2KM8RYuDLkx7SdXR0GRwLITt6vF1oV">programma CoLab</a>
+                            per aiutare un amico a localizzare e stimare automaticamente
+                            l'intensità dei <b>picchi in dati spettrometrici reali</b>. Applica
+                            un kernel per preservare il segnale (fino al 3° ordine dello sviluppo di Taylor),
+                            e per rimuovere il rumore statistico. Poi viene eseguito un fit di 2° ordine attorno
+                            a ogni punto dati, per localizzare i picchi. Infine viene applicato il clustering
+                            sui picchi per rimuovere i risultati ridondanti.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Steganography -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/steganography.png" alt="Steganografia" class="project-image">
+                    <div class="project-text">
+                        <h3>Steganografia (Studio Indipendente, 2021)</h3>
+                        <p>
+                            Ho creato un
+                            <a href="https://github.com/Omega97/steganography">repository</a>
+                            che permette di esplorare come la <b>steganografia</b> influenzi i
+                            singoli bit di un'immagine. Lo schema che ho implementato sovrascrive
+                            i bit meno influenti dell'immagine, ma solo in posizioni ad alta
+                            entropia, per fondere le modifiche con il rumore di fondo.
+                            <br>
+                            A novembre 2026 ho anche scritto uno script per fare steganografia,
+                            disponibile su
+                            <a href="https://github.com/Omega97/scripts/blob/main/Programs/steg.py">Omega97/scripts/steg.py</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neural Network from Scratch -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/neural_net_scratch.png" alt="Rete neurale da zero" class="project-image">
+                    <div class="project-text">
+                        <h3>Reti Neurali da Zero (Progetto Indipendente, 2019)</h3>
+                        <p>
+                            Questo
+                            <a href="https://github.com/Omega97/neural_net_from_scratch">repository</a>,
+                            che ho creato da zero, può essere usato per <b>costruire e addestrare una rete neurale</b>.
+                            Questo lavoro ha messo alla prova la mia conoscenza e comprensione dell'argomento,
+                            in particolare dell'architettura delle NN e della discesa del gradiente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2D Wave Simulation -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/wave_simulation.png" alt="Simulazione di onda 2D" class="project-image">
+                    <div class="project-text">
+                        <h3>Simulazione di Onda (Progetto Indipendente, 2019)</h3>
+                        <p>
+                            Ho creato una semplice
+                            <b><a href="https://www.youtube.com/shorts/EpZXkvy-BD8">simulazione</a>
+                            di un'onda 2D</b> usando il metodo di Runge-Kutta. La libreria
+                            consente diverse condizioni al contorno, condizioni iniziali e ostacoli
+                            con cui le onde interagiscono. La simulazione può essere esportata in GIF.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impulse -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/impulse.png" alt="Impulse" class="project-image">
+                    <div class="project-text">
+                        <h3>Impulse (Progetto Scolastico, 2015)</h3>
+                        <p>
+                            Il mio primo tentativo di una vera e propria <b>simulazione</b>. Scritto in Pascal, aveva una vera
+                            interfaccia utente con cui gestire le simulazioni. Era in grado di
+                            simulare attrazione gravitazionale, repulsione e collisioni, e ogni particella
+                            poteva essere programmata per seguire determinati movimenti, come cammini stocastici, inseguire altre
+                            cellule e persino riprogrammarle.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <hr>
+
+
+        <!-- Other Projects -->
+        <section>
+            <h2 class="section-title">Altri Progetti</h2>
+
+            <!-- Token Tactics -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/token_tactics.jpg" alt="Token Tactics" class="project-image">
+                    <div class="project-text">
+                        <h3>Token Tactics (Nov 2026)</h3>
+                        <p>
+                            Un gioco da tavolo multiplayer a turni basato su token, in cui i giocatori comandano token su una griglia,
+                            spendendo punti azione per superare in manovra ed eliminare gli avversari.
+                            <br><a href="https://github.com/Omega97/TokenTactics">Vedi su GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TagStore Gallery App -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/tagstore.png" alt="App galleria TagStore" class="project-image">
+                    <div class="project-text">
+                        <h3>App Galleria TagStore (Nov 2026)</h3>
+                        <p>
+                            Un'app galleria per organizzare i media tramite tag, che semplifica archiviazione, ricerca e navigazione delle collezioni.
+                            <br><a href="https://github.com/Omega97/TagStore">Vedi su GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learn Japanese App -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/learn_japanese.png" alt="App per imparare il giapponese" class="project-image">
+                    <div class="project-text">
+                        <h3>App per Imparare il Giapponese (Ott 2026)</h3>
+                        <p>
+                            Un'app di studio personale per esercitarsi con il vocabolario giapponese, i kanji e le competenze linguistiche tramite esercizi interattivi.
+                            <br><a href="https://github.com/Omega97/scripts/tree/main/learn_japanese">Vedi su GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learn Poker App -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/learn_poker.jpg" alt="App per imparare il poker" class="project-image">
+                    <div class="project-text">
+                        <h3>App per Imparare il Poker (Ott 2026)</h3>
+                        <p>
+                            Uno strumento di apprendimento per studiare la strategia del poker, l'analisi delle mani e le probabilità per affinare le decisioni.
+                            <br><a href="https://github.com/Omega97/scripts/tree/main/learn_poker">Vedi su GitHub</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shimanami -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/shimanami.png" alt="Shimanami GDR" class="project-image">
+                    <div class="project-text">
+                        <h3>Shimanami – Gioco di Ruolo Narrativo (2025)</h3>
+                        <p>
+                            Un progetto personale appassionante: un gioco di ruolo da tavolo narrativo completo ispirato a giochi come D&amp;D,
+                            ambientato in un mondo unico che mescola mistero, filosofia ed esplorazione.
+                            Il sistema enfatizza la narrazione collaborativa e gli archi narrativi guidati dai personaggi.
+                            <br><a href="https://github.com/Omega97/Shimanami">🏝 Esplora il mondo di Shimanami!</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- New Beginning -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/new_beginning.png" alt="New Beginning sistema a token" class="project-image">
+                    <div class="project-text">
+                        <h3>New Beginning – Sistema di Gioco a Token (2025)</h3>
+                        <p>
+                            Un motore di gioco leggero e modulare progettato per un gameplay veloce e guidato dai token.
+                            Nato come parte dell'universo di <em>Shimanami</em>, offre una valida alternativa alle classiche meccaniche con i dadi.
+                            <br><a href="https://github.com/Omega97/Shimanami/blob/main/Meccaniche/New%20Beginning%20-%20The%20Manual.md">🇬🇧 Regole New Beginning</a>
+                            <br><a href="https://github.com/Omega97/Shimanami/blob/main/Meccaniche/New%20Beginning%20-%20Regole%20%E2%9A%AA.md">🇮🇹 Regole New Beginning</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+			<!-- Village Horizon -->
+			<div class="project">
+				<div class="project-content">
+					<img src="images/village_horizon.png" alt="Village Horizon" class="project-image">
+					<div class="project-text">
+						<h3>Village Horizon (Progetto di Apprendimento JavaScript, 2026)</h3>
+						<p>
+							Un progetto personale che uso per approfondire le mie competenze in <b>JavaScript</b> e nello sviluppo frontend.
+							Demo live di un'esperienza web interattiva a tema villaggio/orizzonte.
+							<br>
+							<a href="https://village-horizons-demo.netlify.app" target="_blank" rel="noopener">🌐 Vedi la Demo Live</a>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Game Design & Development -->
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/my_games.png" alt="I miei giochi" class="project-image">
+                    <div class="project-text">
+                        <h3>Game Design &amp; Sviluppo (Hobby Personale)</h3>
+                        <p>
+                            Nel tempo libero mi piace progettare e sviluppare nuovi giochi di carte e giochi da tavolo.
+                            Questa collezione mostra varie meccaniche di gioco, sistemi di regole e prototipi
+                            che creo come sfogo creativo unendo pensiero strategico e teoria dei giochi.
+                            <br><a href="https://github.com/Omega97/PUBLIC/tree/main/Games">Esplora la mia collezione di giochi!</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <hr>
+
+
+        <!-- Hackathons -->
+        <section>
+            <h2 class="section-title">Hackathons</h2>
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/generali.png" alt="Generali Challenge 2025" class="project-image">
+                    <div class="project-text">
+                        <h3>Generali Challenge 2025</h3>
+                        <p>
+                            Ho sviluppato un sistema di raccomandazione per le coperture assicurative opzionali che migliorano davvero la protezione del cliente.
+                            Focus su spiegabilità e personalizzazione.
+                            <br>
+                            <em>Collaboratori: Sepehr, Maddi, Vale, Paolo</em>
+                            <br>
+                            <a href="https://github.com/Omega97/HackathonGenerali2025">Repository del progetto</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/cybertec.png" alt="Cybertec Hackathon 2025" class="project-image">
+                    <div class="project-text">
+                        <h3>Hackathon Cybertec 2025</h3>
+                        <p>
+                            Ho costruito un modello di previsione della domanda globale usando la regressione su serie temporali per prevedere la domanda reale di prodotti.
+                            Ho gestito previsioni multi-orizzonte e multi-regione in condizioni di incertezza.
+                            <br>
+                            <em>Collaboratori:
+                                <a href="https://github.com/Chromeilion">Uros Zivanovic</a>,
+                                <a href="https://github.com/luispky">Luis Fernando Palacios</a>,
+                                <a href="https://github.com/MeNimeL">Liza</a>
+                            </em>
+                            <br>
+                            <a href="https://github.com/Omega97/HackatonCybertec2025">Repository del progetto</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/aindo.png" alt="Aindo Hackathon" class="project-image">
+                    <div class="project-text">
+                        <h3>Aindo Hackathon 2024</h3>
+                        <p>
+                            Progetto hackathon collaborativo incentrato sull'innovazione data-driven.
+                            <br>
+                            <em>Collaboratori:
+                                <a href="https://github.com/Chromeilion">Uros Zivanovic</a>,
+                                <a href="https://github.com/GabrielePintus">Gabriele Pintus</a>,
+                                <a href="https://github.com/andivk01">Andrea Ivkovic</a>
+                            </em>
+                            <br>
+                            <a href="https://github.com/GabrielePintus/AindoHackaton">Repository del progetto</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="project">
+                <div class="project-content">
+                    <img src="images/google.png" alt="Google Hash Code 2019" class="project-image">
+                    <div class="project-text">
+                        <h3>Google Hash Code 2019</h3>
+                        <p>
+                            Ho partecipato alla competizione mondiale di programmazione algoritmica di Google, risolvendo complessi problemi di ottimizzazione sotto vincoli di tempo.
+                            <br>
+                            <em>Collaboratori:
+                                <a href="https://github.com/redsnic">Nicolò Rossi</a>,
+                                <a href="https://github.com/mezzilla">Simone Mezzavilla</a>,
+                                Kleit Rrokja
+                            </em>
+                            <br>
+                            <a href="https://github.com/Omega97/google_hash">Archivio delle soluzioni</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Other Facts -->
+        <section>
+            <h2 class="section-title">Altre Cose su di Me</h2>
+            <p>
+                [2015] Partecipante di "Scienze under 18", un'attività in presenza che mira a portare la matematica
+                all'attenzione del pubblico e dei giovani studenti (supervisore: Caterina Vicentini) <br />
+                [2007-2010] Premiato con 22 medaglie di scacchi in tornei ufficiali
+            </p>
+        </section>
+        <hr>
+
+    </div>
+
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="lang.js"></script>
+    <script>
+        // Service communications
+        fetch('service_communications.txt')
+            .then(r => r.ok ? r.text() : Promise.reject(r.status))
+            .then(text => {
+                document.getElementById('service-communications').textContent = text;
+            })
+            .catch(err => {
+                document.getElementById('service-communications').textContent =
+                    'Could not load service_communications.txt: ' + err;
+            });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Sticky navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('visible', window.scrollY > 300);
+        });
+
+        // Back to top
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 500);
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Dark mode
+        const toggle = document.getElementById('theme-toggle');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const saved = localStorage.getItem('theme');
+        const current = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = current;
+        toggle.innerHTML = current === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+
+        toggle.addEventListener('click', () => {
+            const newTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = newTheme;
+            localStorage.setItem('theme', newTheme);
+            toggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // GitHub stars
+        document.querySelectorAll('.github-stats').forEach(el => {
+            const repo = el.dataset.repo;
+            fetch(`https://api.github.com/repos/${repo}`)
+                .then(r => r.json())
+                .then(data => {
+                    el.querySelector('.stars').textContent = `★ ${data.stargazers_count}`;
+                })
+                .catch(() => el.style.display = 'none');
+        });
+
+        // Clickable project cards
+        document.querySelectorAll('.project').forEach(box => {
+            const anchors = Array.from(box.querySelectorAll('.project-text a[href]'));
+            const main = anchors.find(a => !a.closest('em'));
+            const link = box.dataset.link || (main && main.href) || null;
+            if (!link) return;
+            box.style.cursor = 'pointer';
+            box.addEventListener('click', (e) => {
+                if (e.target.closest('a')) return;
+                window.location.href = link;
+            });
+        });
+    </script>
+
+</body>
+</html>
